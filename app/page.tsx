@@ -1,63 +1,77 @@
+import React from "react";
 import * as stylex from "@stylexjs/stylex";
-import Card from "./Card";
-import { globalTokens as $, spacing, text } from "./globalTokens.stylex";
-import ButtonsDemo from "./components/ButtonsDemo";
-import Counter from "./components/Counter";
+import Card from "@/components/Card";
+import {
+  globalTokens as $,
+  spacing,
+  text,
+  scales,
+} from "./globalTokens.stylex";
+import Counter from "./Counter";
+import { sizes } from "@stylexjs/open-props/lib/sizes.stylex";
+import { fonts } from "@stylexjs/open-props/lib/fonts.stylex";
 
-const HOMEPAGE = "http://stylex-docusaurus.vercel.app";
+const HOMEPAGE = "https://stylexjs.com";
 
-export default function Home() {
+// eslint-disable-next-line @typescript-eslint/no-empty-object-type
+interface Props {}
+export default function Home(_props: Props) {
   return (
-    <main {...stylex.props(s.main)}>
-      <div {...stylex.props(s.description)}>
-        <p {...stylex.props(s.descP)}>
-          Get started by editing&nbsp;
-          <code {...stylex.props(s.code)}>app/page.tsx</code>
+    <main {...stylex.props(style.main)}>
+      <div {...stylex.props(style.description)}>
+        <p {...stylex.props(style.descP)}>
+          Get started by editing
+          <code {...stylex.props(style.code)}>app/page.tsx</code>
         </p>
       </div>
-      <div {...stylex.props(s.hero)}>
-        <h1 {...stylex.props(s.h1)}>
-          Next.js App Dir<span {...stylex.props(s.emoji)}>♥️</span>️StyleX
+      <div {...stylex.props(style.hero)}>
+        <h1 {...stylex.props(style.h1)}>
+          Next.js App Dir<span {...stylex.props(style.emoji)}>♥️</span>️StyleX
         </h1>
         <Counter />
       </div>
-      <ButtonsDemo />
 
-      <div {...stylex.props(s.grid)}>
+      <div {...stylex.props(style.grid)}>
         <Card
+          body="Learn how to use StyleX to build UIs"
           href={`${HOMEPAGE}/docs/learn/`}
           title="Docs"
-          body="Learn how to use StyleX to build UIs"
         />
         <Card
+          body="Browse through the StyleX API reference"
           href={`${HOMEPAGE}/docs/api/`}
           title="API"
-          body="Browse through the StyleX API reference"
         />
         <Card
+          body="Play with StyleX and look at the compile outputs"
           href={`${HOMEPAGE}/playground/`}
           title="Playground"
-          body="Playing with StyleX and look at look at the compile outputs"
         />
         <Card
+          body="Get started with a NextJS+StyleX project"
           href="https://github.com/nmn/nextjs-app-dir-stylex"
           title="Templates"
-          body="Get started with a NextJS+StyleX project."
         />
       </div>
     </main>
   );
 }
 
-const MEDIA_MOBILE: "@media (max-width: 700px)" = "@media (max-width: 700px)";
-const MEDIA_TABLET: "@media (min-width: 701px) and (max-width: 1120px)" =
-  "@media (min-width: 701px) and (max-width: 1120px)";
+const MEDIA_MOBILE = "@media (max-width: 700px)" as const;
+const MEDIA_TABLET =
+  "@media (min-width: 701px) and (max-width: 1120px)" as const;
 
-const bgImage = `linear-gradient(to bottom, ${$.bgStartRGB}, ${$.calloutRGB50})`;
-const xBorderColor = `rgba(${$.calloutBorderR}, ${$.calloutBorderG}, ${$.calloutBorderB}, 0.3)`;
-const xBorderBottomColor = `rgba(${$.calloutBorderR}, ${$.calloutBorderG}, ${$.calloutBorderB}, 0.25)`;
+const beat = stylex.keyframes({
+  "0%": { transform: scales.medium },
+  "10%": { transform: scales.large },
+  "20%": { transform: scales.medium },
+  "30%": { transform: scales.large },
+  "40%": { transform: scales.medium },
+  "90%": { transform: scales.small },
+  "100%": { transform: scales.medium },
+});
 
-const s = stylex.create({
+const style = stylex.create({
   main: {
     display: "flex",
     flexDirection: "column",
@@ -69,14 +83,23 @@ const s = stylex.create({
       default: spacing.xxl,
       [MEDIA_MOBILE]: spacing.md,
     },
+    maxHeight: {
+      default: "100%",
+      [MEDIA_MOBILE]: "100vh",
+    },
+    overflow: {
+      default: "auto",
+      [MEDIA_MOBILE]: "hidden",
+    },
   },
   hero: {
     flexGrow: 1,
     display: "flex",
+    flexDirection: "column",
     alignItems: "center",
     justifyContent: "center",
-    flexDirection: "column",
     gap: spacing.xl,
+    flexWrap: "wrap",
   },
   h1: {
     fontSize: text.h1,
@@ -88,7 +111,7 @@ const s = stylex.create({
     gap: spacing.md,
     whiteSpace: "nowrap",
     flexDirection: {
-      default: "row",
+      default: "column",
       [MEDIA_MOBILE]: "column",
     },
   },
@@ -99,6 +122,10 @@ const s = stylex.create({
       default: 0,
       [MEDIA_MOBILE]: spacing.xxxs,
     },
+    animationName: beat,
+    animationDuration: "2s",
+    animationIterationCount: "infinite",
+    animationTimingFunction: "linear",
   },
   description: {
     display: "inherit",
@@ -139,17 +166,17 @@ const s = stylex.create({
     backgroundColor: $.calloutRGB50,
     backgroundImage: {
       default: null,
-      [MEDIA_MOBILE]: bgImage,
+      [MEDIA_MOBILE]: `linear-gradient(to bottom, ${$.bgStartRGB}, ${$.calloutRGB50})`,
     },
     borderWidth: {
       default: "1px",
-      [MEDIA_MOBILE]: "0",
+      [MEDIA_MOBILE]: "1px",
     },
     borderStyle: "solid",
-    borderColor: xBorderColor,
+    borderColor: `rgba(${$.calloutBorderR}, ${$.calloutBorderG}, ${$.calloutBorderB}, 0.3)`,
     borderBottomColor: {
       default: null,
-      [MEDIA_MOBILE]: xBorderBottomColor,
+      [MEDIA_MOBILE]: `rgba(${$.calloutBorderR}, ${$.calloutBorderG}, ${$.calloutBorderB}, 0.25)`,
     },
     borderRadius: {
       default: spacing.xs,
@@ -174,5 +201,13 @@ const s = stylex.create({
       [MEDIA_MOBILE]: 320,
     },
     textAlign: { [MEDIA_MOBILE]: "center" },
+  },
+  card: {
+    padding: sizes.spacing3,
+    borderRadius: sizes.spacing2,
+    justifyContent: "center",
+    display: "flex",
+    alignItems: "center",
+    fontFamily: fonts.mono,
   },
 });
